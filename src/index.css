@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource/inter";
 
 @custom-variant dark (&:is(.dark *));
 :root {
@@ -69,11 +68,9 @@ body {
 }
 
 button {
-  border-radius: 8px;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
   font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
   background-color: #1a1a1a;
   cursor: pointer;
@@ -81,6 +78,7 @@ button {
 }
 button:hover {
   border-color: #646cff;
+  background-color: white;
 }
 button:focus,
 button:focus-visible {
@@ -105,6 +103,7 @@ button:focus-visible {
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --color-link: #646cff;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

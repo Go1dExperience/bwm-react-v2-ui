@@ -1,20 +1,19 @@
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 
-type Props = {
-  isAuth: boolean;
-};
-export default function NavButton({ isAuth }: Props) {
-  if (isAuth) {
-    return <Button className="font-bold text-sm">Log Out</Button>;
+export default function NavButton() {
+  const { user } = useAuth();
+  if (user) {
+    return null;
   }
   return (
     <>
-      <Button className="font-bold text-sm">
-        <Link to="/login">Log In</Link>
+      <Button className="font-black text-sm bg-white!">
+        <Link to="/login">LOG IN</Link>
       </Button>
-      <Button className="font-bold text-sm">
-        <Link to="/register">Sign Up</Link>
+      <Button className="font-black text-sm bg-white!">
+        <Link to="/register">SIGN UP</Link>
       </Button>
     </>
   );
